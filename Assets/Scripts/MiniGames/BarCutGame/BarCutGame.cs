@@ -16,14 +16,10 @@ public class BarCutGame : MinigameTypeController
     [SerializeField] GameObject Bar;
     [SerializeField] GameObject Pointer;
     [SerializeField] GameObject Objective;
-    private float barDimensions;
+    [SerializeField] private float barDimensions;
     private int currentHits = 0;
     private bool isMoving = false;
     
-    private void Start()
-    {
-        barDimensions = Bar.transform.localScale.y / 2;
-    }
     private int direction = 1;
 
     public override void StartGame()

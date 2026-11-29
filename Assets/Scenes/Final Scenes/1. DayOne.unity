@@ -3745,17 +3745,17 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3922525245638630357, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
-      propertyPath: XPos
-      value: 0.85
-      objectReference: {fileID: 0}
-    - target: {fileID: 3922525245638630357, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
-      propertyPath: Instructions
-      value: Time the bar!
-      objectReference: {fileID: 0}
     - target: {fileID: 5148677412565957939, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
       propertyPath: m_Alpha
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5838092712527220020, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5838092712527220020, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8897441238136648960, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
       propertyPath: m_Name
@@ -4860,9 +4860,13 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 2570486351107463630, guid: d486e1daef0a22e43844383e41e36dcd, type: 3}
-      propertyPath: m_text
-      value: Match all the wavelengths
+    - target: {fileID: 5204244074117174009, guid: d486e1daef0a22e43844383e41e36dcd, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5204244074117174009, guid: d486e1daef0a22e43844383e41e36dcd, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6135304336892955559, guid: d486e1daef0a22e43844383e41e36dcd, type: 3}
       propertyPath: m_Name
@@ -4879,18 +4883,6 @@ PrefabInstance:
     - target: {fileID: 6927909865854796105, guid: d486e1daef0a22e43844383e41e36dcd, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8175429404623629824, guid: d486e1daef0a22e43844383e41e36dcd, type: 3}
-      propertyPath: XPos
-      value: 0.85
-      objectReference: {fileID: 0}
-    - target: {fileID: 8175429404623629824, guid: d486e1daef0a22e43844383e41e36dcd, type: 3}
-      propertyPath: Instructions
-      value: Match all the wavelengths
-      objectReference: {fileID: 0}
-    - target: {fileID: 8508841938055110050, guid: d486e1daef0a22e43844383e41e36dcd, type: 3}
-      propertyPath: m_text
-      value: OPERATION COMPLETE
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6103,14 +6095,6 @@ PrefabInstance:
     - target: {fileID: 2616524015456786120, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2675774384660514477, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
-      propertyPath: XPos
-      value: 0.92
-      objectReference: {fileID: 0}
-    - target: {fileID: 2675774384660514477, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
-      propertyPath: Instructions
-      value: Match all the stitches!
       objectReference: {fileID: 0}
     - target: {fileID: 7846543483269699471, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
       propertyPath: m_AnchorMax.x
