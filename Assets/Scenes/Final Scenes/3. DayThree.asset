@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e82de8815624a3f9b9cbdb7977d7187, type: 3}
   m_Name: 3. DayThree
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
-  DayName: DAY TWO
-  NextSceneName: DayOnePost
+  DayName: DAY THREE
+  NextSceneName: DayThreePost

@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: f139c5e9587e3824fba81ebb8a1b8998, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8f405e35c39fb074aa962a41119c22ca, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -358,6 +358,7 @@ GameObject:
   m_Component:
   - component: {fileID: 918352978}
   - component: {fileID: 918352979}
+  - component: {fileID: 918352980}
   m_Layer: 5
   m_Name: Typewriter
   m_TagString: Untagged
@@ -415,6 +416,29 @@ MonoBehaviour:
   background: {fileID: 2018310873}
   DialogBox: {fileID: 1093578418}
   dialogText: {fileID: 1964237212}
+--- !u!114 &918352980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 918352977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 168274c69305a0c4c85eed3c6055ab30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IntroSceneManager
+  lettersPerSecond: 0
+  pauseInLineBreak: 0.5
+  fadeTime: 0.5
+  Scenes: []
+  background: {fileID: 0}
+  prevBackground: {fileID: 0}
+  DialogBox: {fileID: 0}
+  dialogText: {fileID: 0}
+  nameText: {fileID: 0}
+  textBoxNoSpeaker: {fileID: 0}
+  textBoxSpeaker: {fileID: 0}
 --- !u!1 &1063522815
 GameObject:
   m_ObjectHideFlags: 0
@@ -1052,7 +1076,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 5d6f2a604918c014e8372c3b74f96259, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8f405e35c39fb074aa962a41119c22ca, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
