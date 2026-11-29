@@ -13,6 +13,7 @@ public class BetweenScenesController : MonoBehaviour
     [SerializeField] float pauseInLineBreak = 0.5f;
     [SerializeField] float fadeTime = 0.5f;
     [SerializeField] List<ScenePart> Scenes;
+    public string BroIGiveUp;
 
     [Header("References")]
     [SerializeField] Image background;
@@ -60,7 +61,7 @@ public class BetweenScenesController : MonoBehaviour
                 currentScene++;
                 if (currentScene >= Scenes.Count)
                 {
-                    TransitionController.TransitionScene("TEST GAMEPLAY SCENE");
+                    TransitionController.TransitionScene(BroIGiveUp);
                 }
                 StartCoroutine(TypeDialog(Scenes[currentScene].Lines[currentLine])); // This could cause a bug later on
             }

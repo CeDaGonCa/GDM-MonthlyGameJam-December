@@ -6,13 +6,25 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Final Scenes/TransitionScene.unity
+    path: Assets/Scenes/Final Scenes/1. DayOnePost.unity
     guid: ab86523200b95d745912461b56ee481a
   - enabled: 1
-    path: Assets/Scenes/Final Scenes/TEST GAMEPLAY SCENE.unity
+    path: Assets/Scenes/Final Scenes/1. DayOne.unity
     guid: c2856fc4e687c4a4a9d6c950bf8a48be
   - enabled: 1
-    path: Assets/Scenes/Final Scenes/BetweenLevelsScene.unity
-    guid: b28d4c1b93f4a6c4a974e249ba317527
+    path: Assets/Scenes/Final Scenes/2. DayTwo.unity
+    guid: bf8afd8b9b6a4604c86bd1c5949b608d
+  - enabled: 1
+    path: Assets/Scenes/Final Scenes/2. DayTwoPost.unity
+    guid: 9f256f32097187549958666dbef5993b
+  - enabled: 1
+    path: Assets/Scenes/Final Scenes/3. DayThree.unity
+    guid: 0d28c1d0f0119b3409d21a8fea1c1eb8
+  - enabled: 1
+    path: Assets/Scenes/Final Scenes/3. DayThreePost.unity
+    guid: 05135b7dbb0ac3046b8cb44de1394be8
+  - enabled: 1
+    path: Assets/Scenes/Final Scenes/TransitionScene.unity
+    guid: b43d671d1019cd945930650fad2e47d6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using Object = UnityEngine.Object;
 
 public class MiniGameInstance
 {
@@ -37,6 +39,7 @@ public class GameController : MonoBehaviour
     
     [Header("Design Values")]
     public float TimeForLevel = 180;
+    public LevelData levelData;
 
     // State
     public float TimeRemaining;
@@ -61,18 +64,20 @@ public class GameController : MonoBehaviour
         OpeningText = UIController.instance.OpeningText;
         HighlightsHUD.alpha = 0;
         
-        foreach (MiniGameTrigger Trigger in Resources.FindObjectsOfTypeAll<MiniGameTrigger>())
-        {
-            Trigger.OnGameStart += GameStart;
-            TaskWidget task = taskListController.CreateTask(Trigger.MinigameData);
-            MinigameCompletion.Add(Trigger, new MiniGameInstance(){Completed = false, Task = task});
-        }
+        Debug.Log("Why is this happening " + gameObject);
+            foreach (MiniGameTrigger Trigger in Object.FindObjectsByType<MiniGameTrigger>())
+            {
+                Debug.Log(Trigger.gameObject);
+                Trigger.OnGameStart += GameStart;
+                TaskWidget task = taskListController.CreateTask(Trigger.MinigameData);
+                MinigameCompletion.Add(Trigger, new MiniGameInstance(){Completed = false, Task = task});
+            }
         
         miniGameController.OnMiniGameSuccessfullyCompleted += OnCompletedMiniGame;
         
         
         // OPENING SEQUENCE =============================================================
-        string text = "DAY ONE"; //TODO - change this
+        string text = levelData.DayName;
         foreach (char c in text)
         {
             OpeningText.text += c;
@@ -114,6 +119,17 @@ public class GameController : MonoBehaviour
         // increment timer/life
         TimeRemaining -= Time.deltaTime;
         TimerText.text = FormatTime(TimeRemaining);
+
+#if UNITY_EDITOR
+        if (Keyboard.current.bKey.wasPressedThisFrame)
+        {
+            foreach (MiniGameTrigger Trigger in MinigameCompletion.Keys)
+            {
+                OnCompletedMiniGame(Trigger);
+            }
+        }
+#endif
+        
     }
 
     private void OnCompletedMiniGame(MiniGameTrigger trigger)
@@ -140,7 +156,7 @@ public class GameController : MonoBehaviour
         UIController.instance.StopUI();
         yield return new WaitForSeconds(0.6f);
         
-        TransitionController.TransitionScene("BetweenLevelsScene");
+        TransitionController.TransitionScene(levelData.NextSceneName);
     }
     
     public void ChangeState(GameState newState)
