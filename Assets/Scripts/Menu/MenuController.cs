@@ -25,7 +25,7 @@ public class MenuController : MonoBehaviour
     
     public void OnStartGame()
     {
-        TransitionController.TransitionScene("TEST GAMEPLAY SCENE");
+        TransitionController.TransitionScene("1. DayOne");
     }
     public void OnOpenOptions() => OnOpenMenu(Menu.Options);
     public void OnOpenCredits() => OnOpenMenu(Menu.Credits);

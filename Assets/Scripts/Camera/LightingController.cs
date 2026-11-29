@@ -4,6 +4,7 @@ public class LightingController : MonoBehaviour
 {
     public static LightingController Instance;
     private Animator animator;
+    [SerializeField] private Animator lampAnimator;
 
     void Awake()
     {
@@ -23,5 +24,6 @@ public class LightingController : MonoBehaviour
     private void OnGameStarted()
     {
         animator.SetTrigger("Start");    
+        lampAnimator.SetTrigger("Start");    
     }
 }
