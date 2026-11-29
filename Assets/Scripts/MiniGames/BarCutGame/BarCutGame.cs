@@ -1,4 +1,5 @@
 
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -10,7 +11,7 @@ public class BarCutGame : MinigameTypeController
     [SerializeField] float pointerSpeed = 2f;
     [SerializeField] float tolerance = 1f;
     [SerializeField] int _numOfHits = 3;
-    [SerializeField] Color[] textColors = {Color.red, Color.yellow, Color.green};
+    [SerializeField] Color[] textColors = { Color.red, Color.yellow, Color.green };
 
     [Header("References")]
     [SerializeField] GameObject Bar;
@@ -38,7 +39,7 @@ public class BarCutGame : MinigameTypeController
     private void RandomizeObjective()
     {
         Vector3 tmp = Objective.transform.localPosition;
-        tmp.y = Random.Range(-1 * barDimensions, barDimensions);
+        tmp.y = UnityEngine.Random.Range(-1 * barDimensions, barDimensions);
         Objective.transform.localPosition = tmp;
     }
 
@@ -73,12 +74,13 @@ public class BarCutGame : MinigameTypeController
     void UpdateColor()
     {
         float progress = 1.0f * currentHits / _numOfHits;
-        MiniGameInstructions.color = textColors[ Mathf.RoundToInt(progress * textColors.Length)];
+        MiniGameInstructions.color = textColors[Math.Clamp(Mathf.FloorToInt(progress * textColors.Length), 0, textColors.Length)];
     }
     void Hit()
     {
         currentHits++;
         base.MiniGameInstructions.text = $"{Instructions} {currentHits}/{_numOfHits} hits";
+        RandomizeObjective();
         if (currentHits >= _numOfHits)
         {
             GameWon();
@@ -86,7 +88,6 @@ public class BarCutGame : MinigameTypeController
         else
         {
             UpdateColor();
-            RandomizeObjective();
         }
     }
     void GameWon()

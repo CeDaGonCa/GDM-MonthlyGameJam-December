@@ -5,6 +5,7 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Unity.VectorGraphics;
 
 public class IntroSceneManager : MonoBehaviour
 {
@@ -13,7 +14,7 @@ public class IntroSceneManager : MonoBehaviour
     [SerializeField] float pauseInLineBreak = 0.5f;
     [SerializeField] float fadeTime = 0.5f;
     [SerializeField] List<ScenePart> Scenes;
-
+    [SerializeField] float _johnTutorialFadeInTime = 3f;
     [Header("References")]
     [SerializeField] Image background;
     [SerializeField] Image prevBackground;
@@ -22,7 +23,9 @@ public class IntroSceneManager : MonoBehaviour
     [SerializeField] TMP_Text nameText;
     [SerializeField] Sprite textBoxNoSpeaker;
     [SerializeField] Sprite textBoxSpeaker;
+    [SerializeField] Image _johnTutorialImage;
     bool isTyping = false;
+    bool SceneIsSetUp = true;
     int currentLine = 0;
     int currentScene = 0;
     void Start()
@@ -30,6 +33,8 @@ public class IntroSceneManager : MonoBehaviour
         dialogText.text = "";
         nameText.text = "";
         prevBackground.sprite = background.sprite;
+        DialogBox.sprite = textBoxNoSpeaker;
+        _johnTutorialImage.gameObject.SetActive(false);
         SetAlpha(prevBackground, 0f);
         StartScene();
     }
@@ -46,9 +51,19 @@ public class IntroSceneManager : MonoBehaviour
             Debug.Log("No references on Scenes");
             return;
         }
-        SetScene(0);
-        StartCoroutine(TypeDialog(Scenes[0].Lines[0]));
-        CheckDialog();
+        StartCoroutine(SetSceneCoroutine(0));
+    }
+    IEnumerator SetSceneCoroutine(int idx)
+    {
+        SceneIsSetUp = false;
+        dialogText.text = "";
+        prevBackground.sprite = background.sprite;
+        SetAlpha(prevBackground, 1f);
+        background.sprite = Scenes[idx].Background;
+        yield return prevBackground.DOFade(0f, idx == 0 ? 0f : fadeTime).WaitForCompletion();
+        yield return CheckDialogCoroutine();
+        SceneIsSetUp = true;
+        StartCoroutine(TypeDialog(Scenes[currentScene].Lines[currentLine]));
     }
     private void SetScene(int idx)
     {
@@ -62,7 +77,7 @@ public class IntroSceneManager : MonoBehaviour
     void Update()
     {
         if (currentScene >= Scenes.Count) return;
-        if (Keyboard.current.enterKey.wasPressedThisFrame && !isTyping)
+        if (Keyboard.current.enterKey.isPressed && !isTyping && SceneIsSetUp)
         {
             currentLine++;
             if (currentLine < Scenes[currentScene].Lines.Count)
@@ -78,18 +93,43 @@ public class IntroSceneManager : MonoBehaviour
                 {
                     StartTutorial();
                 }
-                SetScene(currentScene);
-                StartCoroutine(TypeDialog(Scenes[currentScene].Lines[currentLine])); // This could cause a bug later on
-                CheckDialog();
+                else
+                {
+                    StartCoroutine(SetSceneCoroutine(currentScene));
+                }
+                //StartCoroutine(TypeDialog(Scenes[currentScene].Lines[currentLine])); // This could cause a bug later on
+
             }
         }
     }
+
     void CheckDialog()
     {
         var scene = Scenes[currentScene];
         if (scene.IsDialog)
         {
             DialogBox.sprite = textBoxSpeaker;
+            nameText.text = scene.DialogOrder[currentLine];
+        }
+        else
+        {
+            DialogBox.sprite = textBoxNoSpeaker;
+            nameText.text = "";
+        }
+    }
+    IEnumerator CheckDialogCoroutine()
+    {
+        var scene = Scenes[currentScene];
+        if (scene.IsDialog)
+        {
+            DialogBox.sprite = textBoxSpeaker;
+            if (!_johnTutorialImage.gameObject.activeSelf)
+            {
+                var originalPos = _johnTutorialImage.rectTransform.localPosition;
+                _johnTutorialImage.rectTransform.localPosition = new Vector3(2*originalPos.x,originalPos.y,originalPos.z);
+                _johnTutorialImage.gameObject.SetActive(true);
+                yield return _johnTutorialImage.transform.DOMoveX(originalPos.x, _johnTutorialFadeInTime, true).WaitForCompletion();
+            }
             nameText.text = scene.DialogOrder[currentLine];
         }
         else
