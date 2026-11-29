@@ -18,12 +18,13 @@ public class BarCutGame : MinigameTypeController
     [SerializeField] GameObject Objective;
     private float barDimensions;
     private int currentHits = 0;
+    private bool isMoving = false;
+    
     private void Start()
     {
         barDimensions = Bar.transform.localScale.y / 2;
     }
     private int direction = 1;
-    bool gameWon = false;
 
     public override void StartGame()
     {
@@ -32,7 +33,7 @@ public class BarCutGame : MinigameTypeController
         base.MiniGameInstructions.text = $"{Instructions} {currentHits}/{_numOfHits} hits";
         currentHits = 0;
         UpdateColor();
-        Debug.Log("Starting game");
+        isMoving = true;
     }
     private void RandomizeObjective()
     {
@@ -41,9 +42,12 @@ public class BarCutGame : MinigameTypeController
         Objective.transform.localPosition = tmp;
     }
 
-    void Update()
+    protected override void Update()
     {
-        if (gameWon) return;
+        base.Update();
+
+        if (!isMoving) return;
+        
         Pointer.transform.localPosition += direction * pointerSpeed * Time.deltaTime * Vector3.up;
         if (Pointer.transform.localPosition.y > barDimensions)
         {
@@ -87,8 +91,8 @@ public class BarCutGame : MinigameTypeController
     }
     void GameWon()
     {
+        isMoving = false;
         Debug.Log("You won");
-        gameWon = true;
         FinishMiniGame();
     }
 }
