@@ -5986,6 +5986,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2675774384660514477, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
+      propertyPath: upperBoundStitches
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 7846543483269699471, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -5995,7 +5999,13 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7262002401891558166, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
+    - {fileID: 3387323245338249086, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
+    - {fileID: 6704691166646853446, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
+    - {fileID: 2730626934956920556, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
+    - {fileID: 6185271660429475394, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
+    - {fileID: 8300995251636797260, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}

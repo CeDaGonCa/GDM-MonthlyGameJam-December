@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -22,7 +23,6 @@ public class Stitch : MonoBehaviour
 
     void Awake()
     {
-        homeSize = stitchEnd.size;
     }
     
     void Start()
@@ -30,6 +30,7 @@ public class Stitch : MonoBehaviour
         cam = Camera.main;
         anchor = transform.parent;
 
+        homeSize = stitchEnd.size;
         homeLocalPos = transform.localPosition;
         homeLocalRot = transform.localRotation;
         homeLocalEuler = transform.localEulerAngles;
@@ -104,6 +105,6 @@ public class Stitch : MonoBehaviour
         // stretch the sprite to span the distance (measured in world units, like the original)
         float worldLength = Vector3.Distance(transform.position, anchor.position);
         float scaleX = stitchEnd.transform.lossyScale.x;
-        stitchEnd.size = new Vector2(worldLength / scaleX, stitchEnd.size.y);
+        stitchEnd.size = new Vector2(Mathf.Clamp(worldLength / scaleX,1,float.MaxValue), Mathf.Clamp(stitchEnd.size.y, 1, float.MaxValue));
     }
 }
