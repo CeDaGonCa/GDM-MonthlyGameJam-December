@@ -288,9 +288,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 918352978}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -297.75, y: -361.028}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 662.25, y: 178.97198}
   m_SizeDelta: {x: 597.404, y: 722.057}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &97296584
@@ -591,8 +591,8 @@ RectTransform:
   m_Children:
   - {fileID: 594503888}
   - {fileID: 2018310872}
-  - {fileID: 97296583}
   - {fileID: 829402430}
+  - {fileID: 97296583}
   - {fileID: 1093578417}
   m_Father: {fileID: 1063522819}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -626,18 +626,21 @@ MonoBehaviour:
     background: {fileID: 21300000, guid: 50f1c4b4a222bdb44be77e2dc6e9d24a, type: 3}
     isSpoken: 0
     dialogOrder: []
+    spritePose: []
   - lines:
     - They agreed to hire me right away, no questions asked, which is pretty sketchy
     - "But I need the money, so it\u2019s fine"
     background: {fileID: 21300000, guid: 83d69e1509dc28e469c71fabc6c03101, type: 3}
     isSpoken: 0
     dialogOrder: []
+    spritePose: []
   - lines:
     - Today is the day I officially start
     - At the very least, I hope my coworkers are nice
     background: {fileID: 21300000, guid: 8f405e35c39fb074aa962a41119c22ca, type: 3}
     isSpoken: 0
     dialogOrder: []
+    spritePose: []
   - lines:
     - "You\u2019re two minutes late"
     - "Huh? Ah, sorry\u2013"
@@ -650,7 +653,9 @@ MonoBehaviour:
     - You
     - ???
     - You
+    spritePose: []
   _johnTutorialFadeInTime: 1.5
+  NextScene: 1. DayOnePre
   background: {fileID: 2018310873}
   prevBackground: {fileID: 829402431}
   DialogBox: {fileID: 1093578418}
@@ -659,6 +664,7 @@ MonoBehaviour:
   textBoxNoSpeaker: {fileID: 8057414526441848229, guid: 32d921ba5bb04c94681a22080e19cc02, type: 3}
   textBoxSpeaker: {fileID: -327160316155222816, guid: 4f0e7ad096a439346a521ec72d402a02, type: 3}
   _johnTutorialImage: {fileID: 97296584}
+  JohnPoses: []
 --- !u!1 &1063522815
 GameObject:
   m_ObjectHideFlags: 0

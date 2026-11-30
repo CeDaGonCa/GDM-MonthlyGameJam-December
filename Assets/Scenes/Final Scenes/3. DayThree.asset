@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: 3. DayThree
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   DayName: DAY THREE
-  NextSceneName: DayThreePost
+  NextSceneName: 3. DayThreePost
