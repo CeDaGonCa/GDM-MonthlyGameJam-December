@@ -3,22 +3,55 @@ using UnityEngine;
 // Parent controller of one "side" of stitches
 public class StitchRandomizer : MonoBehaviour
 {
-    void Start()
-    {
-        ResetStitches();
-    }   
+    [SerializeField] Transform startPoint;
+    [SerializeField] Transform endPoint;
 
-    public void ResetStitches()
+    private Stitch[] children;
+
+    void Awake()
     {
-        foreach (Stitch stitch in transform.GetComponentsInChildren<Stitch>())
+        children = transform.GetComponentsInChildren<Stitch>();
+        for (int i = 0; i < children.Length; i++)
         {
-            stitch.ResetStitch();
+            children[i].ResetStitch();
+            transform.GetChild(i).gameObject.SetActive(false);
         }
-        
-        for(int i = 0; i < transform.childCount; i++)
+    }
+    public void Start()
+    {
+    }
+    public void ResetStitches(int numOfStiches)
+    {
+        if (numOfStiches > children.Length)
         {
-            int newSpot = Random.Range(0,transform.childCount);
+            Debug.Log("Wrong upper bound for stitches");
+            return;
+        }
+        for (int i = 0; i < children.Length; i++)
+        {
+            children[i].ResetStitch();
+            transform.GetChild(i).gameObject.SetActive(i < numOfStiches);
+        }
+
+        SetPositions(numOfStiches);
+        RandomizeStitches(numOfStiches);
+    }
+    private void SetPositions(int numOfStiches)
+    {
+        for (int i = 0; i < numOfStiches; i++)
+        {
+            float t = (1.0f * i) / (numOfStiches - 1);
+            Vector3 pos = Vector3.Lerp(startPoint.localPosition, endPoint.localPosition, t);
+            transform.GetChild(i).transform.localPosition = pos;
+        }
+    }
+    private void RandomizeStitches(int numOfStiches)
+    {
+        for (int i = 0; i < numOfStiches; i++)
+        {
+            int newSpot = Random.Range(0, numOfStiches);
             // Swapping values
+            //(children[newSpot].transform.position, children[i].transform.position) = (children[i].transform.position, children[newSpot].transform.position);
             (transform.GetChild(newSpot).position, transform.GetChild(i).position) = (transform.GetChild(i).position, transform.GetChild(newSpot).position);
         }
     }
