@@ -22,10 +22,16 @@ public class MenuController : MonoBehaviour
     public CanvasGroup BlackScreenOfDeath;
 
     public float MenuTransitionTime = 0.5f;
+
+    // sound
+    public AudioClip BGMusic;
     
     public void OnStartGame()
     {
         TransitionController.TransitionScene("1. DayOne");
+
+        // sound here idk
+        AudioManager.Instance.PlayMusic(BGMusic);
     }
     public void OnOpenOptions() => OnOpenMenu(Menu.Options);
     public void OnOpenCredits() => OnOpenMenu(Menu.Credits);

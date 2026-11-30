@@ -12,17 +12,17 @@ public class AudioManager : MonoBehaviour
     //public float HighPitchRange = 1.05f;
 
     // singleton instance
-    public static AudioManager instance = null;
+    public static AudioManager Instance = null;
 
     //init singleton
     private void Awake()
     {
-        if (instance == null)
+        if (Instance == null)
         {
-            instance = this;
+            Instance = this;
         }
         // ensure only one instance
-        else if (instance != this)
+        else if (Instance != this)
         {
             Destroy(gameObject);
         }
