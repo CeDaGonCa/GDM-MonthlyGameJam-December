@@ -25,6 +25,11 @@ public class MenuController : MonoBehaviour
 
     // sound
     public AudioClip BGMusic;
+
+    void Start()
+    {
+        Cursor.lockState = CursorLockMode.Confined;
+    }
     
     public void OnStartGame()
     {

@@ -19,7 +19,10 @@ public abstract class MinigameTypeController : MonoBehaviour
     
     [SerializeField] protected CanvasGroup MiniGameCompleteIndicator;
     [SerializeField] protected TMP_Text MiniGameInstructions;
+    
     public Slider Timer;
+    public Image TimerFill;
+    public Color TimerFillColor;
     
     // Game State
     protected float TimeRemaining;
@@ -74,5 +77,30 @@ public abstract class MinigameTypeController : MonoBehaviour
             OnMinigameComplete?.Invoke(minigameType, false);
             bIsBeingPlayed = false;
         }
+    }
+
+    protected void LoseTime(float percentLost)
+    {
+        IEnumerator LoseTimeRoutine()
+        {
+            float t = 0;
+            float duration = 0.3f;
+            float totalLoss = MiniGameTime * percentLost;
+            TimerFill.DOColor(TimerFillColor, duration);
+            
+            while (t < duration)
+            {
+                float step = Mathf.Min(Time.deltaTime, duration - t);
+                t += step;
+
+                TimeRemaining -= totalLoss * (step / duration);
+                yield return null;
+            }
+
+            yield return null;
+            TimerFill.DOColor(new Color(1,1,1,1), 0.2f);
+        }
+        
+        StartCoroutine(LoseTimeRoutine());
     }
 }

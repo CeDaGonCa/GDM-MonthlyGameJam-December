@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   DayName: DAY TWO
   NextSceneName: 2. DayTwoPost
+  LevelTime: 150

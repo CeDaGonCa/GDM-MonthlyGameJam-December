@@ -145,8 +145,8 @@ Transform:
   m_GameObject: {fileID: 2966277}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.089, y: -0.596, z: 1.716}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalPosition: {x: -0.332, y: -0.162, z: 0.461}
+  m_LocalScale: {x: 0.13, y: 0.13, z: 0.13}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1466497918}
@@ -198,7 +198,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 20
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: bf6880b77ada84b46ab1e2f11ed046fa, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2947,6 +2947,7 @@ MonoBehaviour:
   miniGameController: {fileID: 1089640627}
   miniGameTriggers: {fileID: 1562346120}
   HighlightsHUD: {fileID: 840686525}
+  Hands: {fileID: 1466497918}
   TimeForLevel: 180
   levelData: {fileID: 11400000, guid: ce33be2b45e12804281df9ea2e3fe9a0, type: 2}
   TimeRemaining: 0
@@ -4460,8 +4461,8 @@ Transform:
   m_GameObject: {fileID: 1294842240}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.199, y: -0.558, z: 1.72}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalPosition: {x: 0.351, y: -0.169, z: 0.464}
+  m_LocalScale: {x: 0.13, y: 0.13, z: 0.13}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1466497918}
@@ -4513,7 +4514,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 20
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: ea166ef376b350f4b8b4a2b6b738e70e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4855,7 +4856,7 @@ Transform:
   m_GameObject: {fileID: 1466497917}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5988,7 +5989,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2675774384660514477, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
       propertyPath: upperBoundStitches
-      value: 7
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7846543483269699471, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
       propertyPath: m_AnchorMax.x
