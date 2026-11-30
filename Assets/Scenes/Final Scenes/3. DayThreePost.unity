@@ -674,7 +674,7 @@ MonoBehaviour:
     dialogOrder: []
     spritePose: []
   _johnTutorialFadeInTime: 1.5
-  NextScene: 2. DayTwo
+  NextScene: WinScreen
   background: {fileID: 2018310873}
   prevBackground: {fileID: 829402431}
   DialogBox: {fileID: 1093578418}
