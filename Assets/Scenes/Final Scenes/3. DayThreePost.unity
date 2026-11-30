@@ -289,9 +289,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 918352978}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -297.75, y: -361.028}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 178.97198}
   m_SizeDelta: {x: 597.404, y: 722.057}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &97296584
@@ -604,8 +604,8 @@ RectTransform:
   m_Children:
   - {fileID: 594503888}
   - {fileID: 2018310872}
-  - {fileID: 97296583}
   - {fileID: 829402430}
+  - {fileID: 97296583}
   - {fileID: 1093578417}
   m_Father: {fileID: 1063522819}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -638,37 +638,56 @@ MonoBehaviour:
     dialogOrder: []
     spritePose: []
   - lines:
-    - "Oh, you\u2019re done! That was quicker than I expected."
-    - "What exactly was that\u2026thing?"
-    - "That\u2019s a bit rude...but I get it. They\u2019re our patients. We\u2019re a specialized hospital of sorts."
-    - "Ah\u2026and the monitor?"
-    - Hm?
-    - The monitor in the room is broken.
-    - "Ahaha, our equipment is a bit outdated\u2026"
-    - "But it was a successful surgery, so don\u2019t get hung up on the little things."
+    - There you are.
+    - Good job, doctor. You passed the probationary period.
+    - "What\u2013 that was *probationary* work?"
+    - "...Yeah? You weren\u2019t aware? It was in your contract."
+    - "Uh\u2026"
+    - ...
+    - "You didn\u2019t read the contract?"
+    - I skimmed it.
+    - ...
+    - Anyways, nice work.
+    - Go home and get some rest. You deserve it.
+    - "Thank\u2013"
+    - "Since they\u2019re going to start overworking you tomorrow."
+    - ...
     background: {fileID: 21300000, guid: 04c9f45c3e3005b498bf0cc7098daad3, type: 3}
     isSpoken: 1
     dialogOrder:
-    - ???
+    - John
+    - John
     - You
-    - ???
+    - John
     - You
-    - ???
+    - John
+    - John
     - You
-    - ???
-    - ???
+    - John
+    - John
+    - John
+    - You
+    - John
+    - You
     spritePose:
     - sprite_stand_normal
+    - sprite_point_normal
     - 
     - sprite_stand_glance
     - 
     - sprite_stand_normal
+    - 
     - 
     - sprite_stand_glance
     - sprite_point_normal
+    - sprite_stand_normal
+    - 
+    - sprite_stand_glance
+    - 
   - lines:
-    - "The man whose name I\u2019ve yet to learn quickly ushers me out of the hospital, waving as the automated doors close behind me."
-    - "It\u2019s not like I\u2019m going to complain about his behavior. After all, no other hospital has kicked me out and told me to go home early."
+    - "Ah\u2026"
+    - "It seems like I won\u2019t ever escape the chains of corporate slavery\u2026"
+    - fin.
     background: {fileID: 21300000, guid: 193b64dc08f2dea498083ea42932ce6a, type: 3}
     isSpoken: 0
     dialogOrder: []

@@ -139,11 +139,11 @@ public class IntroSceneManager : MonoBehaviour
             DialogBox.sprite = textBoxSpeaker;
             if (!_johnTutorialImage.gameObject.activeSelf)
             {
-                var originalPos = _johnTutorialImage.rectTransform.localPosition;
+                var originalPos = _johnTutorialImage.rectTransform.anchoredPosition;
                 if (_johnTutorialImage.GetComponent<CanvasGroup>()) _johnTutorialImage.GetComponent<CanvasGroup>().DOFade(1f, _johnTutorialFadeInTime);
-                _johnTutorialImage.rectTransform.localPosition = new Vector3(2 * originalPos.x, originalPos.y, originalPos.z);
+                _johnTutorialImage.rectTransform.anchoredPosition = new Vector2(1500, originalPos.y);
                 _johnTutorialImage.gameObject.SetActive(true);
-                yield return _johnTutorialImage.transform.DOMoveX(originalPos.x, _johnTutorialFadeInTime, true).WaitForCompletion();
+                yield return _johnTutorialImage.rectTransform.DOAnchorPosX(0, _johnTutorialFadeInTime, true).WaitForCompletion();
             }
             nameText.text = scene.DialogOrder[currentLine];
         }
