@@ -37,7 +37,7 @@ public class FreeLookCameraController : MonoBehaviour
         IsInFreeLook = false;
     }
 
-    public void HandleUpdate()
+    public void HandleUpdate(bool hasRaycast = true)
     {
         Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 
@@ -48,6 +48,6 @@ public class FreeLookCameraController : MonoBehaviour
         pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
 
         transform.rotation = Quaternion.Euler(pitch, yaw, 0f);
-        cameraRaycast.HandleUpdate();
+        if(hasRaycast) cameraRaycast.HandleUpdate();
     }
 }
