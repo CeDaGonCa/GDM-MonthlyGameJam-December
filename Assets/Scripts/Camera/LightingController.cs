@@ -18,7 +18,8 @@ public class LightingController : MonoBehaviour
     
     void Start()
     {
-        GameController.Instance.GameStarted += OnGameStarted;
+        if (GameController.Instance)
+            GameController.Instance.GameStarted += OnGameStarted;
     }
 
     private void OnGameStarted()

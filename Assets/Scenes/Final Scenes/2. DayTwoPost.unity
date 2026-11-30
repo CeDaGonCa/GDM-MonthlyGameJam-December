@@ -119,6 +119,231 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &43376162
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 43376163}
+  - component: {fileID: 43376165}
+  - component: {fileID: 43376164}
+  m_Layer: 5
+  m_Name: NameText
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &43376163
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 43376162}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1093578417}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -711, y: 151.3}
+  m_SizeDelta: {x: 350, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &43376164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 43376162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: Hey Kevin
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 695d50a3d2486a849a1ba7cfe3c565ce, type: 2}
+  m_sharedMaterial: {fileID: 394819640273518267, guid: 695d50a3d2486a849a1ba7cfe3c565ce, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 42
+  m_fontSizeBase: 42
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 1
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &43376165
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 43376162}
+  m_CullTransparentMesh: 1
+--- !u!1 &97296582
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 97296583}
+  - component: {fileID: 97296585}
+  - component: {fileID: 97296584}
+  - component: {fileID: 97296586}
+  m_Layer: 5
+  m_Name: John Tutorial
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &97296583
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 97296582}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 918352978}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -297.75, y: -361.028}
+  m_SizeDelta: {x: 597.404, y: 722.057}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &97296584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 97296582}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 6f752095377b31042ac8a9942839a0e5, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &97296585
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 97296582}
+  m_CullTransparentMesh: 1
+--- !u!225 &97296586
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 97296582}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &594503887
 GameObject:
   m_ObjectHideFlags: 0
@@ -359,7 +584,7 @@ GameObject:
   - component: {fileID: 918352978}
   - component: {fileID: 918352979}
   m_Layer: 5
-  m_Name: Typewriter
+  m_Name: StartingSceneManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -379,6 +604,7 @@ RectTransform:
   m_Children:
   - {fileID: 594503888}
   - {fileID: 2018310872}
+  - {fileID: 97296583}
   - {fileID: 829402430}
   - {fileID: 1093578417}
   m_Father: {fileID: 1063522819}
@@ -397,24 +623,75 @@ MonoBehaviour:
   m_GameObject: {fileID: 918352977}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 20de7f09da354952965974c426ac99fe, type: 3}
+  m_Script: {fileID: 11500000, guid: 168274c69305a0c4c85eed3c6055ab30, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BetweenScenesController
-  lettersPerSecond: 25
+  m_EditorClassIdentifier: Assembly-CSharp::IntroSceneManager
+  lettersPerSecond: 15
   pauseInLineBreak: 0.5
   fadeTime: 0.5
   Scenes:
   - lines:
-    - Well... that's day one on the job...
-    - What the hell did they have me operating on...?
-    - I guess I better get a good nights sleep for whatever's coming tomorrow...
-    background: {fileID: 0}
+    - Well that's finished...
+    - What now?
+    background: {fileID: 21300000, guid: 8ffbc564dda10604396ae585080dee8a, type: 3}
     isSpoken: 0
     dialogOrder: []
-  BroIGiveUp: 
+    spritePose: []
+  - lines:
+    - "Oh, you\u2019re done! That was quicker than I expected."
+    - "What exactly was that\u2026thing?"
+    - "That\u2019s a bit rude...but I get it. They\u2019re our patients. We\u2019re a specialized hospital of sorts."
+    - "Ah\u2026and the monitor?"
+    - Hm?
+    - The monitor in the room is broken.
+    - "Ahaha, our equipment is a bit outdated\u2026"
+    - "But it was a successful surgery, so don\u2019t get hung up on the little things."
+    background: {fileID: 21300000, guid: 04c9f45c3e3005b498bf0cc7098daad3, type: 3}
+    isSpoken: 1
+    dialogOrder:
+    - ???
+    - You
+    - ???
+    - You
+    - ???
+    - You
+    - ???
+    - ???
+    spritePose:
+    - sprite_stand_normal
+    - 
+    - sprite_stand_glance
+    - 
+    - sprite_stand_normal
+    - 
+    - sprite_stand_glance
+    - sprite_point_normal
+  - lines:
+    - "The man whose name I\u2019ve yet to learn quickly ushers me out of the hospital, waving as the automated doors close behind me."
+    - "It\u2019s not like I\u2019m going to complain about his behavior. After all, no other hospital has kicked me out and told me to go home early."
+    background: {fileID: 21300000, guid: 193b64dc08f2dea498083ea42932ce6a, type: 3}
+    isSpoken: 0
+    dialogOrder: []
+    spritePose: []
+  _johnTutorialFadeInTime: 1.5
+  NextScene: 2. DayTwo
   background: {fileID: 2018310873}
+  prevBackground: {fileID: 829402431}
   DialogBox: {fileID: 1093578418}
   dialogText: {fileID: 1964237212}
+  nameText: {fileID: 43376164}
+  textBoxNoSpeaker: {fileID: 8057414526441848229, guid: 32d921ba5bb04c94681a22080e19cc02, type: 3}
+  textBoxSpeaker: {fileID: -327160316155222816, guid: 4f0e7ad096a439346a521ec72d402a02, type: 3}
+  _johnTutorialImage: {fileID: 97296584}
+  JohnPoses:
+  - key: sprite_point_glance
+    value: {fileID: 21300000, guid: d7fc2e9140684b4429b231fa354cbd39, type: 3}
+  - key: sprite_point_normal
+    value: {fileID: 21300000, guid: 46051258c3d64aa4594d419bac119b69, type: 3}
+  - key: sprite_stand_glance
+    value: {fileID: 21300000, guid: b23ad834b7fe39646bdb7fff952834e5, type: 3}
+  - key: sprite_stand_normal
+    value: {fileID: 21300000, guid: 6f752095377b31042ac8a9942839a0e5, type: 3}
 --- !u!1 &1063522815
 GameObject:
   m_ObjectHideFlags: 0
@@ -549,12 +826,13 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1964237211}
+  - {fileID: 43376163}
   m_Father: {fileID: 918352978}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: 0, y: 20}
-  m_SizeDelta: {x: 1900, y: 500}
+  m_SizeDelta: {x: 1900, y: 402.601}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1093578418
 MonoBehaviour:
@@ -576,7 +854,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 8057414526441848229, guid: 32d921ba5bb04c94681a22080e19cc02, type: 3}
+  m_Sprite: {fileID: -327160316155222816, guid: 4f0e7ad096a439346a521ec72d402a02, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -890,10 +1168,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1093578417}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -68.00867}
-  m_SizeDelta: {x: -79.99999, y: -183.98265}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1629.481, y: 218.017}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1964237212
 MonoBehaviour:
@@ -942,8 +1220,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 48
-  m_fontSizeBase: 48
+  m_fontSize: 50
+  m_fontSizeBase: 50
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

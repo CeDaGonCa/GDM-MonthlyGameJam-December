@@ -11,6 +11,7 @@ public class ScenePart
     [SerializeField] Sprite background;
     [SerializeField] bool isSpoken = false;
     [SerializeField] List<string> dialogOrder;
+    [SerializeField] List<string> spritePose;
 
     public List<string> Lines
     {
@@ -19,4 +20,5 @@ public class ScenePart
     public Sprite Background => background;
     public bool IsDialog => isSpoken; 
     public List<string> DialogOrder => dialogOrder;
+    public List<string> SpritePoseOrder => spritePose;
 }

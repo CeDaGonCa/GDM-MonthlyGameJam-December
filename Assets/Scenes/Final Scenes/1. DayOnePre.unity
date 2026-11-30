@@ -3227,12 +3227,6 @@ MonoBehaviour:
   - dialogText: 'The clipboard provides you with all information regarding the patient '
     expression: 1
     highlightObject: {fileID: 1669156340}
-  - dialogText: 'Huh?... The HP Bar? '
-    expression: 0
-    highlightObject: {fileID: 486164825}
-  - dialogText: "Well...\nthat\u2019s yours "
-    expression: 2
-    highlightObject: {fileID: 0}
   - dialogText: 'The patients we treat can be quite...
 
       fussy '
@@ -3254,23 +3248,6 @@ MonoBehaviour:
 
     right?'
   - As long as I remember my practice, it should be fine...
---- !u!1 &486164822 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2489950637558416717, guid: 6881680fa5b4d0b45a29e4fb63fbda23, type: 3}
-  m_PrefabInstance: {fileID: 8488653569178578080}
-  m_PrefabAsset: {fileID: 0}
---- !u!225 &486164825
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 486164822}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
-  m_IgnoreParentGroups: 0
 --- !u!1 &531396839
 GameObject:
   m_ObjectHideFlags: 0
@@ -3961,6 +3938,14 @@ PrefabInstance:
     - target: {fileID: 5148677412565957939, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
       propertyPath: m_Alpha
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5838092712527220020, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5838092712527220020, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8897441238136648960, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
       propertyPath: m_Name
@@ -5431,6 +5416,14 @@ PrefabInstance:
       propertyPath: m_text
       value: Match all the wavelengths
       objectReference: {fileID: 0}
+    - target: {fileID: 5204244074117174009, guid: d486e1daef0a22e43844383e41e36dcd, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5204244074117174009, guid: d486e1daef0a22e43844383e41e36dcd, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6135304336892955559, guid: d486e1daef0a22e43844383e41e36dcd, type: 3}
       propertyPath: m_Name
       value: SineWaveGame
@@ -5756,7 +5749,6 @@ GameObject:
   - component: {fileID: 1689851615}
   - component: {fileID: 1689851614}
   - component: {fileID: 1689851613}
-  - component: {fileID: 1689851617}
   - component: {fileID: 1689851616}
   m_Layer: 0
   m_Name: Lamp Light
@@ -5764,7 +5756,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1689851613
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5805,7 +5797,7 @@ Light:
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 0
+  m_Intensity: 60
   m_Range: 36.62
   m_SpotAngle: 80.02352
   m_InnerSpotAngle: 71.82561
@@ -5896,19 +5888,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &1689851617
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1689851612}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd975dc4dd4a92f43b4600520816ba34, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  lampAnimator: {fileID: 1928646102}
 --- !u!1 &1717689645
 GameObject:
   m_ObjectHideFlags: 0
@@ -6105,7 +6084,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1731245767
 Transform:
   m_ObjectHideFlags: 0
@@ -6129,7 +6108,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1731245766}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 79c0c64d137538749bd585955333ea44, type: 2}
   m_CullingMode: 0
@@ -6377,7 +6356,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1928646100}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 79c0c64d137538749bd585955333ea44, type: 2}
   m_CullingMode: 0
@@ -6431,7 +6410,7 @@ Light:
   serializedVersion: 13
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 0
+  m_Intensity: 60
   m_Range: 10
   m_SpotAngle: 99.49412
   m_InnerSpotAngle: 21.80208
@@ -7044,6 +7023,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 732824580}
     m_Modifications:
+    - target: {fileID: 310660465818332969, guid: 01135870cea2a6b4d92191b40e160648, type: 3}
+      propertyPath: m_RenderingLayerMask
+      value: 16
+      objectReference: {fileID: 0}
     - target: {fileID: 366719588382695081, guid: 01135870cea2a6b4d92191b40e160648, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -7084,9 +7067,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1625446194192835308, guid: 01135870cea2a6b4d92191b40e160648, type: 3}
+      propertyPath: m_RenderingLayerMask
+      value: 16
+      objectReference: {fileID: 0}
     - target: {fileID: 2125993582982323698, guid: 01135870cea2a6b4d92191b40e160648, type: 3}
       propertyPath: m_Name
       value: Patient
+      objectReference: {fileID: 0}
+    - target: {fileID: 7344969863787133156, guid: 01135870cea2a6b4d92191b40e160648, type: 3}
+      propertyPath: m_RenderingLayerMask
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 8850586558529829900, guid: 01135870cea2a6b4d92191b40e160648, type: 3}
+      propertyPath: m_RenderingLayerMask
+      value: 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7342,9 +7337,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7543885099205011811, guid: 6881680fa5b4d0b45a29e4fb63fbda23, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1476774493}
-    - targetCorrespondingSourceObject: {fileID: 2489950637558416717, guid: 6881680fa5b4d0b45a29e4fb63fbda23, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 486164825}
   m_SourcePrefab: {fileID: 100100000, guid: 6881680fa5b4d0b45a29e4fb63fbda23, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

@@ -31,6 +31,10 @@ public class TutorialController : MonoBehaviour
     [SerializeField] List<JohnTalk> _johnDialogue;
     [TextArea]
     [SerializeField] List<String> _thoughts;
+    
+    // private
+    private bool advancePressed = false;
+    
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -38,8 +42,8 @@ public class TutorialController : MonoBehaviour
         YouTextBubble.gameObject.SetActive(false);
         SetHighlightObjects(false);
         StartCoroutine(CoroutineStart());
-
     }
+
     private void SetHighlightObjects(bool active)
     {
         foreach (var talk in _johnDialogue)
@@ -61,7 +65,7 @@ public class TutorialController : MonoBehaviour
             if(talk.highlightObject != null) talk.highlightObject.DOFade(1f,fadeInTime);
             JohnTutorial.sprite = JohnTutorialSprites[talk.expression];
             yield return TypeDialog(talk.dialogText,JohnText);
-            yield return new WaitUntil( () => Keyboard.current.enterKey.isPressed);
+            yield return WaitForAdvance();
         }
         SetHighlightObjects(false);
         yield return JohnTutorial.rectTransform.DOMoveX(3*originalPos.x,1.5f);
@@ -70,34 +74,53 @@ public class TutorialController : MonoBehaviour
         foreach (var thought in _thoughts)
         {
             yield return TypeDialog(thought,YouText);
-            yield return new WaitUntil( () => Keyboard.current.enterKey.isPressed);
+            yield return WaitForAdvance();
         }
         TransitionController.TransitionScene("1. DayOne");
-
     }
+    
     void Update()
     {
-        cameraController.HandleUpdate(false);
+        // cameraController.HandleUpdate(false);
+        // latch the press so a coroutine sees it even if it wasn't resumed this frame
+        if (Keyboard.current.enterKey.wasPressedThisFrame)
+            advancePressed = true;
     }
-    private void SetAlpha(Image image, float value)
-    {
-        var TmpColor = image.color;
-        TmpColor.a = value;
-        image.color = TmpColor;
-    }
+    
     public IEnumerator TypeDialog(string line,TMP_Text textRef) // There is definitely a cleaner way of doing this
     {
-
         textRef.text = "";
+        advancePressed = false;
+        
         foreach (var letter in line.ToCharArray())
         {
             textRef.text += letter;
-            if (letter == '\n' || letter == '.') yield return new WaitForSeconds(pauseInLineBreak);
-            yield return new WaitForSeconds(1f / lettersPerSecond);
-        }
+            
+            float wait = 1f / lettersPerSecond;
+            if (letter == '\n' || letter == '.') wait += pauseInLineBreak;
 
+            // wait frame by frame so a press can interrupt at any time
+            for (float t = 0f; t < wait; t += Time.deltaTime)
+            {
+                if (advancePressed)
+                {
+                    textRef.text = line;      // autofill the rest
+                    advancePressed = false;  // consume the press
+                    yield break;
+                }
+                yield return null;
+            }
+        }
+    }
+    
+    IEnumerator WaitForAdvance()
+    {
+        advancePressed = false;
+        yield return new WaitUntil(() => advancePressed);
+        advancePressed = false;
     }
 }
+
 [System.Serializable]
 public class JohnTalk
 {

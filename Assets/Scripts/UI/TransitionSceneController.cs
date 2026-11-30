@@ -8,14 +8,17 @@ public class TransitionController : MonoBehaviour
     const string TransitionSceneName = "TransitionScene"; // must match the scene's name
 
     [SerializeField] CanvasGroup group;
-    [SerializeField] float fadeInTime = 5f;
-    [SerializeField] float fadeOutTime = 2f;
+    static float fadeInTime = 2f;
+    static float fadeOutTime = 2f;
 
     static string nextLevel;
     static bool froze;
 
-    public static void TransitionScene(string next, bool freezeTime = false)
+    public static void TransitionScene(string next, bool freezeTime = false, float inDuration = 2f, float outDuration = 2f)
     {
+        fadeInTime = inDuration;
+        fadeOutTime = outDuration;
+        
         if (SceneManager.GetSceneByName(TransitionSceneName).isLoaded) return; // already transitioning
 
         nextLevel = next;

@@ -28,10 +28,12 @@ public class MenuController : MonoBehaviour
     
     public void OnStartGame()
     {
-        TransitionController.TransitionScene("1. DayOne");
 
         // sound here idk
         AudioManager.Instance.PlayMusic(BGMusic);
+
+        TransitionController.TransitionScene("StartingScene");
+
     }
     public void OnOpenOptions() => OnOpenMenu(Menu.Options);
     public void OnOpenCredits() => OnOpenMenu(Menu.Credits);

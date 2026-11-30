@@ -15,6 +15,8 @@ public class IntroSceneManager : MonoBehaviour
     [SerializeField] float fadeTime = 0.5f;
     [SerializeField] List<ScenePart> Scenes;
     [SerializeField] float _johnTutorialFadeInTime = 3f;
+    public string NextScene = "1. DayOnePre";
+    
     [Header("References")]
     [SerializeField] Image background;
     [SerializeField] Image prevBackground;
@@ -24,10 +26,16 @@ public class IntroSceneManager : MonoBehaviour
     [SerializeField] Sprite textBoxNoSpeaker;
     [SerializeField] Sprite textBoxSpeaker;
     [SerializeField] Image _johnTutorialImage;
+    [SerializeField] private Dictionary<string, Sprite> JohnPoses;
+    
     bool isTyping = false;
     bool SceneIsSetUp = true;
     int currentLine = 0;
     int currentScene = 0;
+
+    private string currentLineText;
+    private Coroutine currentTypingCoroutine;
+    
     void Start()
     {
         dialogText.text = "";
@@ -63,7 +71,7 @@ public class IntroSceneManager : MonoBehaviour
         yield return prevBackground.DOFade(0f, idx == 0 ? 0f : fadeTime).WaitForCompletion();
         yield return CheckDialogCoroutine();
         SceneIsSetUp = true;
-        StartCoroutine(TypeDialog(Scenes[currentScene].Lines[currentLine]));
+        currentTypingCoroutine = StartCoroutine(TypeDialog(Scenes[currentScene].Lines[currentLine]));
     }
     private void SetScene(int idx)
     {
@@ -71,34 +79,36 @@ public class IntroSceneManager : MonoBehaviour
         SetAlpha(prevBackground, 1f);
         background.sprite = Scenes[idx].Background;
         prevBackground.DOFade(0f, idx == 0 ? 0f : fadeTime);
-        //var seq = DOTween.Sequence(prevBackground.DOFade(0f,fadeTime));
     }
 
     void Update()
     {
         if (currentScene >= Scenes.Count) return;
-        if (Keyboard.current.enterKey.isPressed && !isTyping && SceneIsSetUp)
+
+        if (Keyboard.current.enterKey.wasPressedThisFrame && SceneIsSetUp)
         {
+            // still typing: autofill the line
+            if (isTyping)
+            {
+                SkipDialogue();
+                return;
+            }
+
+            // skip to the next line
             currentLine++;
             if (currentLine < Scenes[currentScene].Lines.Count)
             {
                 CheckDialog();
-                StartCoroutine(TypeDialog(Scenes[currentScene].Lines[currentLine]));
+                currentTypingCoroutine = StartCoroutine(TypeDialog(Scenes[currentScene].Lines[currentLine]));
             }
             else
             {
                 currentLine = 0;
                 currentScene++;
                 if (currentScene >= Scenes.Count)
-                {
                     StartTutorial();
-                }
                 else
-                {
                     StartCoroutine(SetSceneCoroutine(currentScene));
-                }
-                //StartCoroutine(TypeDialog(Scenes[currentScene].Lines[currentLine])); // This could cause a bug later on
-
             }
         }
     }
@@ -110,6 +120,10 @@ public class IntroSceneManager : MonoBehaviour
         {
             DialogBox.sprite = textBoxSpeaker;
             nameText.text = scene.DialogOrder[currentLine];
+            if (scene.SpritePoseOrder.Count != 0 && scene.SpritePoseOrder[currentLine] != "")
+            {
+                _johnTutorialImage.sprite = JohnPoses[scene.SpritePoseOrder[currentLine]];
+            }
         }
         else
         {
@@ -126,6 +140,7 @@ public class IntroSceneManager : MonoBehaviour
             if (!_johnTutorialImage.gameObject.activeSelf)
             {
                 var originalPos = _johnTutorialImage.rectTransform.localPosition;
+                if (_johnTutorialImage.GetComponent<CanvasGroup>()) _johnTutorialImage.GetComponent<CanvasGroup>().DOFade(1f, _johnTutorialFadeInTime);
                 _johnTutorialImage.rectTransform.localPosition = new Vector3(2 * originalPos.x, originalPos.y, originalPos.z);
                 _johnTutorialImage.gameObject.SetActive(true);
                 yield return _johnTutorialImage.transform.DOMoveX(originalPos.x, _johnTutorialFadeInTime, true).WaitForCompletion();
@@ -134,17 +149,21 @@ public class IntroSceneManager : MonoBehaviour
         }
         else
         {
+            if (_johnTutorialImage.GetComponent<CanvasGroup>()) _johnTutorialImage.GetComponent<CanvasGroup>().DOFade(0f, 0.4f);
             DialogBox.sprite = textBoxNoSpeaker;
             nameText.text = "";
         }
     }
+
     void StartTutorial()
     {
-        TransitionController.TransitionScene("1. DayOnePre");
+        TransitionController.TransitionScene(NextScene);
     }
+    
     public IEnumerator TypeDialog(string line)
     {
         isTyping = true;
+        currentLineText = line;
         dialogText.text = "";
         foreach (var letter in line.ToCharArray())
         {
@@ -153,5 +172,16 @@ public class IntroSceneManager : MonoBehaviour
             yield return new WaitForSeconds(1f / lettersPerSecond);
         }
         isTyping = false;
+        currentTypingCoroutine = null;
+    }
+
+    private void SkipDialogue()
+    {
+        if (currentTypingCoroutine != null) 
+            StopCoroutine(currentTypingCoroutine);
+        
+        currentTypingCoroutine = null;
+        isTyping = false;
+        dialogText.text = currentLineText;
     }
 }
