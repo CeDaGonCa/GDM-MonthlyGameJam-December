@@ -5988,7 +5988,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2675774384660514477, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
       propertyPath: upperBoundStitches
-      value: 4
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 7846543483269699471, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
       propertyPath: m_AnchorMax.x
