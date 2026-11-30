@@ -126,7 +126,7 @@ public class IntroSceneManager : MonoBehaviour
             if (!_johnTutorialImage.gameObject.activeSelf)
             {
                 var originalPos = _johnTutorialImage.rectTransform.localPosition;
-                _johnTutorialImage.rectTransform.localPosition = new Vector3(2*originalPos.x,originalPos.y,originalPos.z);
+                _johnTutorialImage.rectTransform.localPosition = new Vector3(2 * originalPos.x, originalPos.y, originalPos.z);
                 _johnTutorialImage.gameObject.SetActive(true);
                 yield return _johnTutorialImage.transform.DOMoveX(originalPos.x, _johnTutorialFadeInTime, true).WaitForCompletion();
             }
@@ -140,8 +140,7 @@ public class IntroSceneManager : MonoBehaviour
     }
     void StartTutorial()
     {
-        Debug.Log("Start Scene 5");
-        Destroy(gameObject); // Not sure how to do this, probably with scene management
+        TransitionController.TransitionScene("1. DayOnePre");
     }
     public IEnumerator TypeDialog(string line)
     {
@@ -149,8 +148,8 @@ public class IntroSceneManager : MonoBehaviour
         dialogText.text = "";
         foreach (var letter in line.ToCharArray())
         {
+            if (letter == '\n' || letter == '.') yield return new WaitForSeconds(pauseInLineBreak);
             dialogText.text += letter;
-            if (letter == '\n') yield return new WaitForSeconds(pauseInLineBreak);
             yield return new WaitForSeconds(1f / lettersPerSecond);
         }
         isTyping = false;

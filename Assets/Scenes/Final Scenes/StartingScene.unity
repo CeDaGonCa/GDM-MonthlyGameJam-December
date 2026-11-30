@@ -619,27 +619,29 @@ MonoBehaviour:
   Scenes:
   - lines:
     - I recently got fired from my job
-    - "Despite being a heart surgeon and applying to every hospital in my area\u2026"
-    - "I only got one response. \nSeriously, what the hell is wrong with the job market right now?"
+    - Despite being a heart surgeon and applying to every hospital in my area...
+    - 'I only got one response
+
+      Seriously, what the hell is wrong with the job market right now?'
     background: {fileID: 21300000, guid: 50f1c4b4a222bdb44be77e2dc6e9d24a, type: 3}
     isSpoken: 0
     dialogOrder: []
   - lines:
-    - They agreed to hire me right away, no questions asked, which is pretty sketchy.
-    - "But I need the money, so it\u2019s fine."
+    - They agreed to hire me right away, no questions asked, which is pretty sketchy
+    - "But I need the money, so it\u2019s fine"
     background: {fileID: 21300000, guid: 83d69e1509dc28e469c71fabc6c03101, type: 3}
     isSpoken: 0
     dialogOrder: []
   - lines:
-    - Today is the day I officially start.
-    - At the very least, I hope my coworkers are nice.
+    - Today is the day I officially start
+    - At the very least, I hope my coworkers are nice
     background: {fileID: 21300000, guid: 8f405e35c39fb074aa962a41119c22ca, type: 3}
     isSpoken: 0
     dialogOrder: []
   - lines:
-    - "You\u2019re two minutes late."
+    - "You\u2019re two minutes late"
     - "Huh? Ah, sorry\u2013"
-    - "There\u2019s a patient in room six. Let\u2019s go."
+    - "There\u2019s a patient in room six\nLet\u2019s go"
     - "Right\u2026okay\u2026"
     background: {fileID: 21300000, guid: 04c9f45c3e3005b498bf0cc7098daad3, type: 3}
     isSpoken: 1
