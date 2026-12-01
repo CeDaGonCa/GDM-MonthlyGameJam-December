@@ -1,4 +1,3 @@
-
 using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -12,45 +11,51 @@ public class SineWave : MonoBehaviour
     [SerializeField] float frequencyLimit = 2f;
     [SerializeField] float amplitudeLimit = 1f;
     [SerializeField] float lineWidth = 0.05f;
-    
+
     [SerializeField] float margins = 2f;
-    public float ChangeAmount {get; set;} = 0f;
+    public float ChangeAmount { get; set; } = 0f;
     [SerializeField] Transform device;
 
     public Action OnSineWaveChanged;
-    
+
     private LineRenderer lineRenderer;
     bool SetUp = false;
     void Awake()
     {
         lineRenderer = GetComponent<LineRenderer>();
         lineRenderer.alignment = LineAlignment.View;
-        lineRenderer.useWorldSpace = false; 
+        lineRenderer.useWorldSpace = false;
         lineRenderer.widthCurve = AnimationCurve.Constant(0f, 1f, lineWidth * transform.lossyScale.y * 4f);
         //SineLimits = new Vector2(0,3);
     }
-    public void SetUpWave(float changeAmt)
+    bool ChangeAmplitude;
+    public void SetUpWave(float changeAmt, bool changeAmp)
     {
         ChangeAmount = changeAmt;
+        ChangeAmplitude = changeAmp;
         RandomizeWave();
         SetUp = true;
     }
     public float RandomizeWave()
     {
         frequency = Random.Range(1, (int)(frequencyLimit / ChangeAmount)) * ChangeAmount;
+        if (ChangeAmplitude)
+        {
+            amplitude = Random.Range(1, (int)(amplitudeLimit / ChangeAmount)) * ChangeAmount;
+        }
         return frequency;
     }
 
 
     void Update()
     {
-        if(!SetUp) return;
+        if (!SetUp) return;
         Vector3 scale = new Vector3(transform.localScale.x * device.localScale.x, transform.localScale.y * device.localScale.y,
                 transform.localScale.z);
         //scale = transform.lossyScale;
         Vector3 offset = new Vector3(0, transform.position.y, transform.position.z - (scale.z / 2));
         //Vector3 offset = transform.position - new Vector3(scale.x/2,0,scale.z/2);
-        
+
         float xStart = transform.position.x - scale.x / 2;
         float xFinish = transform.position.x + scale.x / 2;
         //float xStart = transform.position.x - scale.x / 2 + margins;
@@ -67,22 +72,26 @@ public class SineWave : MonoBehaviour
             x = progress - 0.5f;
             float y = amplitude * Mathf.Sin((TAU * frequency * x) + Time.timeSinceLevelLoad);
             y = Mathf.Sin(progress * frequency * TAU + Time.timeSinceLevelLoad) * amplitude;
-            lineRenderer.SetPosition(currentPoint,new Vector3(x,y,0));
+            lineRenderer.SetPosition(currentPoint, new Vector3(x, y, 0));
             //lineRenderer.SetPosition(currentPoint, transform.TransformPoint(new Vector3(x, y, 0.01f)));
         }
     }
+    bool gameWon = false;
+    public void GameWon() => gameWon = true;
     public void ChangeValues(bool Adds, bool changeFreq)
     {
+        if (gameWon) return;
         if (changeFreq)
         {
             frequency = Mathf.Clamp(frequency + (Adds ? 1 : -1) * ChangeAmount, ChangeAmount, frequencyLimit);
         }
-        else
+        else if (ChangeAmplitude)
         {
-            amplitude = Mathf.Clamp(amplitude + (Adds ? 1 : -1) * ChangeAmount, ChangeAmount, frequencyLimit);
+            amplitude = Mathf.Clamp(amplitude + (Adds ? 1 : -1) * ChangeAmount, ChangeAmount, amplitudeLimit);
         }
-        
+
         OnSineWaveChanged?.Invoke();
     }
     public float Frequency => frequency;
+    public float Amplitude => amplitude;
 }
