@@ -3404,9 +3404,25 @@ PrefabInstance:
       propertyPath: Instructions
       value: Time the bar!
       objectReference: {fileID: 0}
+    - target: {fileID: 3922525245638630357, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
+      propertyPath: _pointerSpeed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3922525245638630357, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
+      propertyPath: _objectiveSpeed
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5148677412565957939, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
       propertyPath: m_Alpha
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5838092712527220020, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5838092712527220020, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8897441238136648960, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
       propertyPath: m_Name
@@ -4458,6 +4474,14 @@ PrefabInstance:
     - target: {fileID: 2570486351107463630, guid: d486e1daef0a22e43844383e41e36dcd, type: 3}
       propertyPath: m_text
       value: Match all the wavelengths
+      objectReference: {fileID: 0}
+    - target: {fileID: 5204244074117174009, guid: d486e1daef0a22e43844383e41e36dcd, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5204244074117174009, guid: d486e1daef0a22e43844383e41e36dcd, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6135304336892955559, guid: d486e1daef0a22e43844383e41e36dcd, type: 3}
       propertyPath: m_Name
