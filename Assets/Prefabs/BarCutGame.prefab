@@ -736,7 +736,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7542803314841226908}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -3.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -744,7 +744,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -15, y: -20.8}
+  m_AnchoredPosition: {x: -15.6, y: 18}
   m_SizeDelta: {x: 0, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9119478808435863563
@@ -775,7 +775,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: TIME THE HIT
+  m_text: TIME THE HIT\n(SPACE)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a2fa3d1ed1d586a49b0a7a537b82ae9a, type: 2}
   m_sharedMaterial: {fileID: 394819640273518267, guid: a2fa3d1ed1d586a49b0a7a537b82ae9a, type: 2}
@@ -1002,15 +1002,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BarCutGame
   MiniGameTime: 15
-  Instructions: TIME THE HIT
+  Instructions: TIME THE HIT\n(SPACE)
   XPos: 0.85
   MiniGameCompleteIndicator: {fileID: 5148677412565957939}
   MiniGameInstructions: {fileID: 379283522078547865}
   Timer: {fileID: 1100684499580291487}
   TimerFill: {fileID: 7965226965654657457}
   TimerFillColor: {r: 1, g: 0.07058824, b: 0, a: 1}
-  pointerSpeed: 5
-  tolerance: 1
+  _pointerSpeed: 2
+  _objectiveSpeed: 0
+  _tolerance: 0.5
   _numOfHits: 3
   textColors:
   - {r: 1, g: 0, b: 0, a: 1}

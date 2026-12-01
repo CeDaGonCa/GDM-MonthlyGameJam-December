@@ -3450,20 +3450,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3922525245638630357, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
-      propertyPath: XPos
-      value: 0.85
-      objectReference: {fileID: 0}
-    - target: {fileID: 3922525245638630357, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
       propertyPath: _numOfHits
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3922525245638630357, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
-      propertyPath: Instructions
-      value: Time the bar!
-      objectReference: {fileID: 0}
-    - target: {fileID: 3922525245638630357, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
       propertyPath: _pointerSpeed
-      value: 3
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3922525245638630357, guid: 0409aea3f002e72469d5efec811fc004, type: 3}
       propertyPath: _objectiveSpeed
@@ -4562,7 +4554,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8175429404623629824, guid: d486e1daef0a22e43844383e41e36dcd, type: 3}
       propertyPath: Instructions
-      value: Match all the wavelengths
+      value: MATCH THE WAVELENGTHS
       objectReference: {fileID: 0}
     - target: {fileID: 8508841938055110050, guid: d486e1daef0a22e43844383e41e36dcd, type: 3}
       propertyPath: m_text
@@ -5194,7 +5186,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2675774384660514477, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
       propertyPath: Instructions
-      value: Match all the stitches!
+      value: MATCH THE STITCHES
       objectReference: {fileID: 0}
     - target: {fileID: 2675774384660514477, guid: 039a6c04e687d5f48806fbf9bb26eb24, type: 3}
       propertyPath: lowerBoundStitches

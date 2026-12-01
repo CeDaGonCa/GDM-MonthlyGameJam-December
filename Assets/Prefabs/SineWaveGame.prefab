@@ -1187,7 +1187,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SineWaveGame
   MiniGameTime: 15
-  Instructions: MATCH THE WAVE
+  Instructions: MATCH THE WAVELENGTHS
   XPos: 0.85
   MiniGameCompleteIndicator: {fileID: 4211256008903984149}
   MiniGameInstructions: {fileID: 2570486351107463630}
@@ -1281,7 +1281,7 @@ LineRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Positions:
   - {x: 0, y: 0, z: 0}
@@ -1426,8 +1426,8 @@ Canvas:
   m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: 10
+  m_SortingLayerID: -166411503
+  m_SortingOrder: 207
   m_TargetDisplay: 0
 --- !u!114 &2683090922005205429
 MonoBehaviour:

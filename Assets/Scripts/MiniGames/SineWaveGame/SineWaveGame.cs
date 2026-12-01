@@ -16,7 +16,6 @@ public class SineWaveGame : MinigameTypeController
     void Start()
     {
         PlayerWave.OnSineWaveChanged += OnSineWaveChanged;
-
     }
 
     void OnSineWaveChanged()
