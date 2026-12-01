@@ -210,6 +210,7 @@ TextureImporter:
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       optionsmenu_bars_full_0: 5495816553028074867
+      optionsmenu_bars_full_0-sliced: 5495816553028074867
       optionsmenu_bars_full_1: -886725749
       optionsmenu_bars_full_2: -1364866499
   mipmapLimitGroupName: 
