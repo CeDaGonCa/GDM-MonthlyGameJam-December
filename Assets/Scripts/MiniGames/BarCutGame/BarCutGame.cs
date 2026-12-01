@@ -18,6 +18,8 @@ public class BarCutGame : MinigameTypeController
     [SerializeField] GameObject Pointer;
     [SerializeField] GameObject Objective;
     [SerializeField] private float barDimensions;
+    [SerializeField] private TextMeshProUGUI ProgressText;
+    
     private int currentHits = 0;
     private bool isMoving = false;
     
@@ -27,8 +29,8 @@ public class BarCutGame : MinigameTypeController
     {
         base.StartGame();
         RandomizeObjective();
-        base.MiniGameInstructions.text = $"{Instructions} {currentHits}/{_numOfHits} hits";
         currentHits = 0;
+        ProgressText.text = $"{currentHits}/{_numOfHits} hits";
         UpdateColor();
         isMoving = true;
     }
@@ -63,19 +65,20 @@ public class BarCutGame : MinigameTypeController
             }
             else
             {
-                Debug.Log("Bad hit");
+                LoseTime(0.2f);
             }
         }
     }
     void UpdateColor()
     {
         float progress = 1.0f * currentHits / _numOfHits;
-        MiniGameInstructions.color = textColors[Math.Clamp(Mathf.FloorToInt(progress * textColors.Length), 0, textColors.Length)];
+        ProgressText.color = textColors[Math.Clamp(Mathf.FloorToInt(progress * textColors.Length), 0, textColors.Length)];
     }
+    
     void Hit()
     {
         currentHits++;
-        base.MiniGameInstructions.text = $"{Instructions} {currentHits}/{_numOfHits} hits";
+        ProgressText.text = $"{currentHits}/{_numOfHits} hits";
         RandomizeObjective();
         if (currentHits >= _numOfHits)
         {
@@ -86,6 +89,7 @@ public class BarCutGame : MinigameTypeController
             UpdateColor();
         }
     }
+    
     void GameWon()
     {
         isMoving = false;

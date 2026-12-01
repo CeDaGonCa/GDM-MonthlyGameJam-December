@@ -289,9 +289,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 918352978}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -297.75, y: -361.028}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 178.97198}
   m_SizeDelta: {x: 597.404, y: 722.057}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &97296584
@@ -604,8 +604,8 @@ RectTransform:
   m_Children:
   - {fileID: 594503888}
   - {fileID: 2018310872}
-  - {fileID: 97296583}
   - {fileID: 829402430}
+  - {fileID: 97296583}
   - {fileID: 1093578417}
   m_Father: {fileID: 1063522819}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -631,21 +631,29 @@ MonoBehaviour:
   fadeTime: 0.5
   Scenes:
   - lines:
-    - Well that's finished...
-    - What now?
-    background: {fileID: 21300000, guid: 8ffbc564dda10604396ae585080dee8a, type: 3}
+    - "I could operate on three-thousand of these guys and I still wouldn\u2019t get used to the sight of them."
+    - "It\u2019s not exactly \u201Cscary,\u201D per se\u2026but I can\u2019t help but feel more relieved than normal when it\u2019s over."
+    background: {fileID: 21300000, guid: ed9039706f177da4aac13ed72ed52b83, type: 3}
     isSpoken: 0
     dialogOrder: []
     spritePose: []
   - lines:
-    - "Oh, you\u2019re done! That was quicker than I expected."
-    - "What exactly was that\u2026thing?"
-    - "That\u2019s a bit rude...but I get it. They\u2019re our patients. We\u2019re a specialized hospital of sorts."
-    - "Ah\u2026and the monitor?"
-    - Hm?
-    - The monitor in the room is broken.
-    - "Ahaha, our equipment is a bit outdated\u2026"
-    - "But it was a successful surgery, so don\u2019t get hung up on the little things."
+    - You seem to be getting acclimated quite quickly.
+    - "Not really\u2026"
+    - "Well, you\u2019re free to leave if you want. Have a good rest of your night\u2013"
+    - Hold on.
+    - ...?
+    - I had a few questions for you.
+    - Go ahead.
+    - "I don\u2019t think you ever told me your name."
+    - "Well\u2026"
+    - You can call me John.
+    - John Tutorial.
+    - And what happened to your arm? And eye?
+    - "Sometimes working in the medical field means dealing with\u2026precarious patients."
+    - "I\u2019m sure you understand, right?"
+    - "Yeah\u2026"
+    - Great. Goodnight, doctor. See you tomorrow.
     background: {fileID: 21300000, guid: 04c9f45c3e3005b498bf0cc7098daad3, type: 3}
     isSpoken: 1
     dialogOrder:
@@ -653,10 +661,18 @@ MonoBehaviour:
     - You
     - ???
     - You
+    - You
     - ???
     - You
     - ???
     - ???
+    - John
+    - John
+    - You
+    - John
+    - John
+    - You
+    - John
     spritePose:
     - sprite_stand_normal
     - 
@@ -664,17 +680,18 @@ MonoBehaviour:
     - 
     - sprite_stand_normal
     - 
+    - sprite_point_normal
+    - 
+    - sprite_stand_glance
+    - sprite_stand_normal
+    - sprite_point_normal
+    - 
     - sprite_stand_glance
     - sprite_point_normal
-  - lines:
-    - "The man whose name I\u2019ve yet to learn quickly ushers me out of the hospital, waving as the automated doors close behind me."
-    - "It\u2019s not like I\u2019m going to complain about his behavior. After all, no other hospital has kicked me out and told me to go home early."
-    background: {fileID: 21300000, guid: 193b64dc08f2dea498083ea42932ce6a, type: 3}
-    isSpoken: 0
-    dialogOrder: []
-    spritePose: []
+    - 
+    - sprite_stand_normal
   _johnTutorialFadeInTime: 1.5
-  NextScene: 2. DayTwo
+  NextScene: 3. DayThree
   background: {fileID: 2018310873}
   prevBackground: {fileID: 829402431}
   DialogBox: {fileID: 1093578418}

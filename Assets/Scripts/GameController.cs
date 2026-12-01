@@ -5,6 +5,7 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.XR;
 using Object = UnityEngine.Object;
 
 public class MiniGameInstance
@@ -26,6 +27,7 @@ public class GameController : MonoBehaviour
     
     [Header("UI References")] // dont put UI refs in managers usually, but its a gamejam so wtv 
     public CanvasGroup HighlightsHUD;
+    public Transform Hands;
     
     // sourced from the UI controller
     private TextMeshProUGUI TimerText;
@@ -94,11 +96,12 @@ public class GameController : MonoBehaviour
         }
 
         ShownInGameHUD.DOFade(1, 2.5f);
-        TimeRemaining = TimeForLevel;
+        TimeRemaining = levelData.LevelTime;
         IsGameStarted = true;
             
         State = GameState.FREECAMERA;
         cameraController.HandleStart();
+        Hands.DOLocalMoveY(0, 0.5f);
         // =================================================================================
     }
     
@@ -120,6 +123,14 @@ public class GameController : MonoBehaviour
         TimeRemaining -= Time.deltaTime;
         TimerText.text = FormatTime(TimeRemaining);
 
+        if (TimeRemaining <= 0)
+        {
+            IsGameStarted = false;
+            UIController.instance.StopUI();
+            Hands.DOLocalMoveY(-1, 0.5f);
+            TransitionController.TransitionScene("FailScreen");
+        }
+        
 #if UNITY_EDITOR
         if (Keyboard.current.bKey.wasPressedThisFrame)
         {
@@ -153,7 +164,9 @@ public class GameController : MonoBehaviour
 
     IEnumerator FinishedAllMinigamesRoutine()
     {
+        Debug.Log("Finished all games");
         UIController.instance.StopUI();
+        Hands.DOLocalMoveY(-1, 0.5f);
         yield return new WaitForSeconds(0.6f);
         
         TransitionController.TransitionScene(levelData.NextSceneName);
@@ -168,11 +181,17 @@ public class GameController : MonoBehaviour
         IEnumerator SwitchState()
         {
             yield return null;
-            
+
             if (newState == GameState.MINIGAME)
+            {
                 Cursor.lockState = CursorLockMode.Confined;
+                Hands.DOLocalMoveY(-1, 0.5f);
+            }
             else if (newState == GameState.FREECAMERA)
+            {
                 Cursor.lockState = CursorLockMode.Locked;
+                Hands.DOLocalMoveY(0, 0.5f);
+            }
         
             HighlightsHUD.DOFade(newState == GameState.MINIGAME ? 0 : 1, 0.2f);
             State = newState;
