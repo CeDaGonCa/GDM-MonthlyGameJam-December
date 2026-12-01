@@ -8,8 +8,9 @@ using UnityEngine.InputSystem;
 public class BarCutGame : MinigameTypeController
 {
     [Header("Parameters")]
-    [SerializeField] float pointerSpeed = 2f;
-    [SerializeField] float tolerance = 1f;
+    [SerializeField] float _pointerSpeed = 2f;
+    [SerializeField] float _objectiveSpeed = 0f;
+    [SerializeField] float _tolerance = 1f;
     [SerializeField] int _numOfHits = 3;
     [SerializeField] Color[] textColors = { Color.red, Color.yellow, Color.green };
 
@@ -19,11 +20,12 @@ public class BarCutGame : MinigameTypeController
     [SerializeField] GameObject Objective;
     [SerializeField] private float barDimensions;
     [SerializeField] private TextMeshProUGUI ProgressText;
-    
+
     private int currentHits = 0;
     private bool isMoving = false;
-    
-    private int direction = 1;
+
+    private int _pointerDirection = 1;
+    private int _objectiveDirection = 1;
 
     public override void StartGame()
     {
@@ -46,20 +48,13 @@ public class BarCutGame : MinigameTypeController
         base.Update();
 
         if (!isMoving) return;
-        
-        Pointer.transform.localPosition += direction * pointerSpeed * Time.deltaTime * Vector3.up;
-        if (Pointer.transform.localPosition.y > barDimensions)
-        {
-            direction = -1;
-        }
-        if (Pointer.transform.localPosition.y < -1 * barDimensions)
-        {
-            direction = 1;
-        }
+
+        MoveObject(Pointer, _pointerSpeed, ref _pointerDirection);
+        if(_pointerSpeed > 0.0) MoveObject(Objective, _objectiveSpeed, ref _objectiveDirection);
 
         if (Keyboard.current.spaceKey.wasPressedThisFrame)
         {
-            if ((Pointer.transform.localPosition - Objective.transform.localPosition).magnitude <= tolerance)
+            if ((Pointer.transform.localPosition - Objective.transform.localPosition).magnitude <= _tolerance)
             {
                 Hit();
             }
@@ -69,12 +64,24 @@ public class BarCutGame : MinigameTypeController
             }
         }
     }
+    void MoveObject(GameObject obj, float speed, ref int direction)
+    {
+        obj.transform.localPosition += direction * speed * Time.deltaTime * Vector3.up;
+        if (obj.transform.localPosition.y > barDimensions)
+        {
+            direction = -1;
+        }
+        else if (obj.transform.localPosition.y < -1 * barDimensions)
+        {
+            direction = 1;
+        }
+    }
     void UpdateColor()
     {
         float progress = 1.0f * currentHits / _numOfHits;
         ProgressText.color = textColors[Math.Clamp(Mathf.FloorToInt(progress * textColors.Length), 0, textColors.Length)];
     }
-    
+
     void Hit()
     {
         currentHits++;
@@ -89,7 +96,7 @@ public class BarCutGame : MinigameTypeController
             UpdateColor();
         }
     }
-    
+
     void GameWon()
     {
         isMoving = false;
