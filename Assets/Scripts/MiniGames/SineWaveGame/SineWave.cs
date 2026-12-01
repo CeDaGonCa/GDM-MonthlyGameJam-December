@@ -28,7 +28,7 @@ public class SineWave : MonoBehaviour
         lineRenderer.widthCurve = AnimationCurve.Constant(0f, 1f, lineWidth * transform.lossyScale.y * 4f);
         //SineLimits = new Vector2(0,3);
     }
-    bool ChangeAmplitude;
+    bool ChangeAmplitude = false;
     public void SetUpWave(float changeAmt, bool changeAmp)
     {
         ChangeAmount = changeAmt;
@@ -42,6 +42,7 @@ public class SineWave : MonoBehaviour
         if (ChangeAmplitude)
         {
             amplitude = Random.Range(1, (int)(amplitudeLimit / ChangeAmount)) * ChangeAmount;
+            Debug.Log($"Amplitude is {amplitude}");
         }
         return frequency;
     }

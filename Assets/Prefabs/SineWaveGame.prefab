@@ -1192,12 +1192,15 @@ MonoBehaviour:
   MiniGameCompleteIndicator: {fileID: 4211256008903984149}
   MiniGameInstructions: {fileID: 2570486351107463630}
   Timer: {fileID: 3217070652459334888}
+  TimerFill: {fileID: 0}
+  TimerFillColor: {r: 0, g: 0, b: 0, a: 0}
   tolerance: 0.19
   completionTime: 5
   changeAmount: 0.2
   minDistance: 0.4
   ReferenceWave: {fileID: 393523054887911553}
   PlayerWave: {fileID: 1614809348319690606}
+  ChangeAmplitude: 0
 --- !u!1 &6175734029832426813
 GameObject:
   m_ObjectHideFlags: 0
@@ -1357,7 +1360,7 @@ MonoBehaviour:
   amplitude: 1
   frequency: 1
   frequencyLimit: 8
-  amplitudeLimit: 1
+  amplitudeLimit: 2
   lineWidth: 0.05
   margins: 1
   device: {fileID: 7442557151634435495}
@@ -1853,8 +1856,8 @@ MonoBehaviour:
   points: 200
   amplitude: 1
   frequency: 1
-  frequencyLimit: 2
-  amplitudeLimit: 1
+  frequencyLimit: 8
+  amplitudeLimit: 2
   lineWidth: 0.05
   margins: 1
   device: {fileID: 7442557151634435495}
