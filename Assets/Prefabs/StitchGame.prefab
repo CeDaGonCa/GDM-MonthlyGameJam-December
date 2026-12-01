@@ -261,6 +261,8 @@ MonoBehaviour:
   MiniGameCompleteIndicator: {fileID: 1414820626055987042}
   MiniGameInstructions: {fileID: 4677092256733352665}
   Timer: {fileID: 5257271412795284569}
+  TimerFill: {fileID: 0}
+  TimerFillColor: {r: 0, g: 0, b: 0, a: 0}
   lowerBoundStitches: 4
   upperBoundStitches: 7
   LeftSide: {fileID: 8555446641853662849}
@@ -1148,15 +1150,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.b
-      value: 0
+      value: 0.14117648
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.g
-      value: 0.9176218
+      value: 0.34117648
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.r
-      value: 1
+      value: 0.54901963
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_SortingOrder
@@ -1266,7 +1268,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.r
-      value: 0.6051183
+      value: 0.80392164
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_SortingOrder
@@ -1368,15 +1370,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.b
-      value: 0
+      value: 0.14117648
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.g
-      value: 0.9176218
+      value: 0.34117648
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.r
-      value: 1
+      value: 0.54901963
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_SortingOrder
@@ -1478,11 +1480,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.b
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.g
-      value: 0.9176218
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.r
@@ -1588,11 +1590,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.b
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.g
-      value: 0.9176218
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.r
@@ -1812,7 +1814,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.g
-      value: 0.9176218
+      value: 0.5647059
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.r
@@ -2032,7 +2034,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.g
-      value: 0.9176218
+      value: 0.5647059
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.r
@@ -2586,7 +2588,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_Color.r
-      value: 0.6051183
+      value: 0.80392164
       objectReference: {fileID: 0}
     - target: {fileID: 7991512532818566750, guid: 1a4de4177cf84194b989a6d585063ede, type: 3}
       propertyPath: m_SortingOrder
