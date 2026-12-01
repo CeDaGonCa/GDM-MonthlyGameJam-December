@@ -165,6 +165,8 @@ public class IntroSceneManager : MonoBehaviour
         isTyping = true;
         currentLineText = line;
         dialogText.text = "";
+        AudioManager.Instance.StartDialogueLoop();
+        
         foreach (var letter in line.ToCharArray())
         {
             if (letter == '\n' || letter == '.') yield return new WaitForSeconds(pauseInLineBreak);
@@ -173,6 +175,7 @@ public class IntroSceneManager : MonoBehaviour
         }
         isTyping = false;
         currentTypingCoroutine = null;
+        AudioManager.Instance.StopDialogueLoop();
     }
 
     private void SkipDialogue()
@@ -183,5 +186,6 @@ public class IntroSceneManager : MonoBehaviour
         currentTypingCoroutine = null;
         isTyping = false;
         dialogText.text = currentLineText;
+        AudioManager.Instance.StopDialogueLoop();
     }
 }

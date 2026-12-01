@@ -12,7 +12,7 @@ public class SineWaveGame : MinigameTypeController
     [SerializeField] bool ChangeAmplitude = false;
 
     bool GameWon = false;
-
+    
     void Start()
     {
         PlayerWave.OnSineWaveChanged += OnSineWaveChanged;

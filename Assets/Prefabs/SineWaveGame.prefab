@@ -331,6 +331,8 @@ MonoBehaviour:
   sineWave: {fileID: 1614809348319690606}
   Adds: 0
   changesFreq: 0
+  SineButtonUp: {fileID: 8300000, guid: 06f8c071848911c44aad3f03e1433d58, type: 3}
+  SineButtonDown: {fileID: 8300000, guid: ee1c6e3aa6d7ee74a82b9cb6463a4329, type: 3}
 --- !u!61 &204199474530738834
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -596,6 +598,8 @@ MonoBehaviour:
   sineWave: {fileID: 1614809348319690606}
   Adds: 0
   changesFreq: 1
+  SineButtonUp: {fileID: 8300000, guid: 06f8c071848911c44aad3f03e1433d58, type: 3}
+  SineButtonDown: {fileID: 8300000, guid: ee1c6e3aa6d7ee74a82b9cb6463a4329, type: 3}
 --- !u!61 &2362157150776569399
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -901,6 +905,8 @@ MonoBehaviour:
   sineWave: {fileID: 1614809348319690606}
   Adds: 1
   changesFreq: 0
+  SineButtonUp: {fileID: 8300000, guid: 06f8c071848911c44aad3f03e1433d58, type: 3}
+  SineButtonDown: {fileID: 8300000, guid: ee1c6e3aa6d7ee74a82b9cb6463a4329, type: 3}
 --- !u!61 &1239705478285635310
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1092,6 +1098,8 @@ MonoBehaviour:
   sineWave: {fileID: 1614809348319690606}
   Adds: 1
   changesFreq: 1
+  SineButtonUp: {fileID: 8300000, guid: 06f8c071848911c44aad3f03e1433d58, type: 3}
+  SineButtonDown: {fileID: 8300000, guid: ee1c6e3aa6d7ee74a82b9cb6463a4329, type: 3}
 --- !u!61 &9129954056983338715
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1189,6 +1197,8 @@ MonoBehaviour:
   MiniGameTime: 15
   Instructions: MATCH THE WAVELENGTHS
   XPos: 0.85
+  MinigameComplete: {fileID: 8300000, guid: b687095528ce9714489286a1862460a6, type: 3}
+  MinigameFailed: {fileID: 8300000, guid: a5e2f10e302bdf946bd8bcefad46d3c7, type: 3}
   MiniGameCompleteIndicator: {fileID: 4211256008903984149}
   MiniGameInstructions: {fileID: 2570486351107463630}
   Timer: {fileID: 3217070652459334888}

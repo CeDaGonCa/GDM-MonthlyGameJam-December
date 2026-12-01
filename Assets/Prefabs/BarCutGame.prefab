@@ -291,7 +291,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 30, y: 0}
   m_SizeDelta: {x: 400, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3462060928803576372
@@ -1004,6 +1004,8 @@ MonoBehaviour:
   MiniGameTime: 15
   Instructions: TIME THE HIT\n(SPACE)
   XPos: 0.85
+  MinigameComplete: {fileID: 8300000, guid: b687095528ce9714489286a1862460a6, type: 3}
+  MinigameFailed: {fileID: 8300000, guid: a5e2f10e302bdf946bd8bcefad46d3c7, type: 3}
   MiniGameCompleteIndicator: {fileID: 5148677412565957939}
   MiniGameInstructions: {fileID: 379283522078547865}
   Timer: {fileID: 1100684499580291487}
@@ -1022,6 +1024,8 @@ MonoBehaviour:
   Objective: {fileID: 6372833444229103873}
   barDimensions: 3.2
   ProgressText: {fileID: 7399582029714580535}
+  SuccesfullHitSound: {fileID: 8300000, guid: 871576261b04c834ab5b54f8e1c88b33, type: 3}
+  FailedHitSound: {fileID: 8300000, guid: 52c5f5fd056d23d48806869c4e2543f1, type: 3}
 --- !u!1 &9120541899744589114
 GameObject:
   m_ObjectHideFlags: 0

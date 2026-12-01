@@ -21,6 +21,10 @@ public class BarCutGame : MinigameTypeController
     [SerializeField] private float barDimensions;
     [SerializeField] private TextMeshProUGUI ProgressText;
 
+    [Header("Audio")]
+    public AudioClip SuccesfullHitSound;
+    public AudioClip FailedHitSound;
+
     private int currentHits = 0;
     private bool isMoving = false;
 
@@ -60,6 +64,7 @@ public class BarCutGame : MinigameTypeController
             }
             else
             {
+                AudioManager.Instance.PlaySound(FailedHitSound);
                 LoseTime(0.2f);
             }
         }
@@ -84,6 +89,7 @@ public class BarCutGame : MinigameTypeController
 
     void Hit()
     {
+        AudioManager.Instance.PlaySound(SuccesfullHitSound);
         currentHits++;
         ProgressText.text = $"{currentHits}/{_numOfHits} hits";
         RandomizeObjective();

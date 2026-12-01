@@ -246,3 +246,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   EffectsSource: {fileID: 795919734275020284}
   MusicSource: {fileID: 6884006003089007195}
+  DialogueAudio: {fileID: 8300000, guid: 0668370c2fc00a642a3cb1d6e2fa4170, type: 3}
+  TypewriterAudio: {fileID: 8300000, guid: 2efdea45517d401468d1aa9a00057709, type: 3}

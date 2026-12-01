@@ -13,6 +13,8 @@ public abstract class MinigameTypeController : MonoBehaviour
     public float MiniGameTime = 15f;
     public String Instructions;
     public float XPos;
+    public AudioClip MinigameComplete;
+    public AudioClip MinigameFailed;
 
     public Action OnMinigameCompleteStarted;
     public Action<MiniGameType, bool> OnMinigameComplete;
@@ -46,6 +48,7 @@ public abstract class MinigameTypeController : MonoBehaviour
     // ignore this its ugly as fuck but im lazy
     IEnumerator FinishMiniGameProcess()
     {
+        AudioManager.Instance.PlaySound(MinigameComplete);
         OnMinigameCompleteStarted?.Invoke();
         
         yield return null;
@@ -74,6 +77,7 @@ public abstract class MinigameTypeController : MonoBehaviour
 
         if (TimeRemaining <= 0.0f)
         {
+            AudioManager.Instance.PlaySound(MinigameFailed);
             OnMinigameComplete?.Invoke(minigameType, false);
             bIsBeingPlayed = false;
         }

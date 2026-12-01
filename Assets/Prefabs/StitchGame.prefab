@@ -258,6 +258,8 @@ MonoBehaviour:
   MiniGameTime: 15
   Instructions: MATCH THE STITCHES
   XPos: 0.92
+  MinigameComplete: {fileID: 8300000, guid: b687095528ce9714489286a1862460a6, type: 3}
+  MinigameFailed: {fileID: 8300000, guid: a5e2f10e302bdf946bd8bcefad46d3c7, type: 3}
   MiniGameCompleteIndicator: {fileID: 1414820626055987042}
   MiniGameInstructions: {fileID: 4677092256733352665}
   Timer: {fileID: 5257271412795284569}
@@ -750,8 +752,8 @@ Canvas:
   m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: 10
+  m_SortingLayerID: -166411503
+  m_SortingOrder: 200
   m_TargetDisplay: 0
 --- !u!114 &3261237123541997610
 MonoBehaviour:

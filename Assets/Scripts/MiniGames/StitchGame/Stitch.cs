@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Random = UnityEngine.Random;
 
 public class Stitch : MonoBehaviour
 {
@@ -18,12 +19,11 @@ public class Stitch : MonoBehaviour
     private Vector2 homeSize;
     private bool done;
 
+    private bool SoundPlayed = false;
+    public AudioClip[] StitchStretchSounds;
+
     void OnEnable()  => all.Add(this);
     void OnDisable() => all.Remove(this);
-
-    void Awake()
-    {
-    }
     
     void Start()
     {
@@ -38,6 +38,13 @@ public class Stitch : MonoBehaviour
 
     void OnMouseDrag()
     {
+        if (!SoundPlayed)
+        {
+            SoundPlayed = true;
+            AudioManager.Instance.PlaySound(
+                StitchStretchSounds[Random.Range(0, StitchStretchSounds.Length)]);
+        }
+        
         if (done) return;
 
         // 1. mouse ray -> hit point on the panel plane (the parent's XY plane)
@@ -86,6 +93,7 @@ public class Stitch : MonoBehaviour
 
     private void OnMouseUp()
     {
+        SoundPlayed = false;
         if (done) return;
         ResetStitch();
     }

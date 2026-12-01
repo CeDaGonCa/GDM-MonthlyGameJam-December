@@ -1,11 +1,17 @@
+using System;
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using Random = UnityEngine.Random;
 
 public class AudioManager : MonoBehaviour
 {
     public AudioSource EffectsSource;
     public AudioSource MusicSource;
+    
+    // im tired boss
+    public AudioClip DialogueAudio;
+    public AudioClip TypewriterAudio;
 
     // random pitch range
     //public float LowPitchRange = .95f;
@@ -35,6 +41,7 @@ public class AudioManager : MonoBehaviour
     public void PlaySound(AudioClip clip)
     {
         EffectsSource.clip = clip;
+        EffectsSource.loop = false;
         EffectsSource.Play();
     }
 
@@ -43,6 +50,29 @@ public class AudioManager : MonoBehaviour
     {
         MusicSource.clip = clip;
         MusicSource.Play();
+    }
+    
+    // im tired boss
+    public void StartDialogueLoop()
+    {
+        if (EffectsSource.isPlaying && EffectsSource.clip == DialogueAudio) return; // already looping
+        EffectsSource.clip = DialogueAudio;
+        EffectsSource.loop = true;
+        EffectsSource.Play();
+    }
+
+    // im tired boss
+    public void StartTypewriterLoop()
+    {
+        if (EffectsSource.isPlaying && EffectsSource.clip == TypewriterAudio) return; // already looping
+        EffectsSource.clip = TypewriterAudio;
+        EffectsSource.loop = true;
+        EffectsSource.Play();
+    }
+
+    public void StopDialogueLoop()
+    {
+        EffectsSource.Stop();
     }
 
     // random clip and random pitch (pitch prob not necessary)

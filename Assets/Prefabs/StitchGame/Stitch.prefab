@@ -404,3 +404,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Stitch
   stitchEnd: {fileID: 8800945160531550989}
   snapRadius: 0.2
+  StitchStretchSounds:
+  - {fileID: 8300000, guid: 0f8a2c7592f04954e842fa3b43678ce3, type: 3}
+  - {fileID: 8300000, guid: a61f0acf752ee2c43a8b15944bc7f2cf, type: 3}
+  - {fileID: 8300000, guid: 389874b69b8f82a44b040627334e44c5, type: 3}

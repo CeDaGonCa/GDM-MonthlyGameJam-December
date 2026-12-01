@@ -91,6 +91,7 @@ public class TutorialController : MonoBehaviour
     {
         textRef.text = "";
         advancePressed = false;
+        AudioManager.Instance.StartDialogueLoop();
         
         foreach (var letter in line.ToCharArray())
         {
@@ -115,6 +116,7 @@ public class TutorialController : MonoBehaviour
     
     IEnumerator WaitForAdvance()
     {
+        AudioManager.Instance.StopDialogueLoop();
         advancePressed = false;
         yield return new WaitUntil(() => advancePressed);
         advancePressed = false;

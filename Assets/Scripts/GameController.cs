@@ -65,6 +65,7 @@ public class GameController : MonoBehaviour
         ShownInGameHUD = UIController.instance.ShownInGameHUD;
         OpeningText = UIController.instance.OpeningText;
         HighlightsHUD.alpha = 0;
+
         
         Debug.Log("Why is this happening " + gameObject);
             foreach (MiniGameTrigger Trigger in Object.FindObjectsByType<MiniGameTrigger>())
@@ -80,11 +81,13 @@ public class GameController : MonoBehaviour
         
         // OPENING SEQUENCE =============================================================
         string text = levelData.DayName;
+        AudioManager.Instance.StartTypewriterLoop();
         foreach (char c in text)
         {
             OpeningText.text += c;
             yield return new WaitForSeconds(0.2f);
         }
+        AudioManager.Instance.StopDialogueLoop();
         yield return new WaitForSeconds(0.2f);
         GameStarted?.Invoke();
         HighlightsHUD.DOFade(1f, 2f);
